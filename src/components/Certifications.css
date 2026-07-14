@@ -1,0 +1,507 @@
+/* ── Slide-up animation for CertificationsPage ── */
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.certifications-page.slide-up {
+  animation: heroFadeIn 0.6s ease-out both;
+}
+
+.certifications-page.slide-up .certifications-page-header h1 {
+  opacity: 0;
+  animation: heroSlideUp 0.5s ease-out 0.15s forwards;
+}
+
+.certifications-page.slide-up .projects-page-description {
+  opacity: 0;
+  animation: heroSlideUp 0.5s ease-out 0.3s forwards;
+}
+
+.certifications-page.slide-up .certification-card {
+  opacity: 0;
+  animation: heroSlideUp 0.5s ease-out forwards;
+}
+
+.certifications-page.slide-up .certification-card:nth-child(1) { animation-delay: 0.45s; }
+.certifications-page.slide-up .certification-card:nth-child(2) { animation-delay: 0.55s; }
+.certifications-page.slide-up .certification-card:nth-child(3) { animation-delay: 0.65s; }
+.certifications-page.slide-up .certification-card:nth-child(4) { animation-delay: 0.75s; }
+.certifications-page.slide-up .certification-card:nth-child(5) { animation-delay: 0.85s; }
+
+.certifications {
+  margin: 3.5rem 0 0;
+  max-width: 1000px;
+  padding: 0 10px;
+}
+
+.section-heading,
+.certifications-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.section-number,
+.section-copy {
+  margin: 0;
+  font-family: "Geist Pixel", "Geist Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.section-copy {
+  max-width: 420px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.certifications-page-back:hover {
+  color: #000;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.section-copy:hover,
+.section-copy:focus-visible,
+.section-copy:active {
+  color: var(--muted);
+  transform: none;
+  text-decoration: none;
+}
+
+.certifications-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  max-width: 1000px;
+}
+
+.certifications-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.certifications-page-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+  font-family: "Geist Pixel", "Geist Mono", monospace;
+  color: var(--text);
+}
+
+.certifications-page-description {
+  margin: 0;
+  max-width: 44rem;
+  color: var(--muted);
+  font-size: 0.97rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+  .certifications {
+    margin-top: 5.5rem;
+  }
+
+  .certifications-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .certifications-page-description {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .certifications {
+    margin-top: 5.5rem;
+  }
+
+  .certifications-page-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .certifications-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .certification-card {
+    padding: 1.25rem;
+  }
+
+  /* Certifications page - mobile overlapping cards (2 per row) */
+  .certifications-page .certifications-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    grid-auto-rows: auto;
+  }
+
+  .certifications-page .certification-card {
+    padding: 0.8rem 0.65rem;
+    border-radius: 12px;
+    margin: -0.1rem;
+    z-index: 1;
+    overflow: visible;
+  }
+
+  /* Unique rotation per card for overlap effect */
+  .certifications-page .certification-card:nth-child(6n+1) { transform: rotate(-2deg); z-index: 3; }
+  .certifications-page .certification-card:nth-child(6n+2) { transform: rotate(1.8deg); z-index: 1; }
+  .certifications-page .certification-card:nth-child(6n+3) { transform: rotate(-1.2deg); z-index: 2; }
+  .certifications-page .certification-card:nth-child(6n+4) { transform: rotate(2.2deg); z-index: 1; }
+  .certifications-page .certification-card:nth-child(6n+5) { transform: rotate(-1.8deg); z-index: 2; }
+  .certifications-page .certification-card:nth-child(6n+6) { transform: rotate(1.2deg); z-index: 3; }
+
+  .certifications-page .certification-card:hover {
+    transform: rotate(0deg) scale(1.04);
+    z-index: 10;
+  }
+
+  .certifications-page .certification-image {
+    max-width: 40px;
+    margin-bottom: 0.25rem;
+    border-radius: 6px;
+  }
+
+  .certifications-page .certification-card h3 {
+    font-size: 0.72rem;
+    margin-bottom: 0.2rem;
+    gap: 0.15rem;
+  }
+
+  .certifications-page .certification-meta {
+    font-size: 0.58rem;
+    gap: 0.15rem 0.25rem;
+    flex-wrap: wrap;
+    word-break: break-word;
+    overflow: visible;
+  }
+
+  .certifications-page .certification-card::before {
+    inset: 0.3rem;
+    border-radius: 8px;
+  }
+
+  .certifications-page .cert-verify {
+    font-size: 0.5rem;
+    margin-top: 0.15rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .certifications {
+    margin-top: 5.5rem;
+  }
+
+  .certifications-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .certification-card {
+    padding: 1rem;
+    border-radius: 14px;
+  }
+
+  .certification-image {
+    max-width: 80px;
+    margin-bottom: 0.5rem;
+  }
+
+  .certification-card h3 {
+    font-size: 0.92rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .certification-meta {
+    font-size: 0.64rem;
+    gap: 0.2rem 0.4rem;
+  }
+
+  /* Certifications page - mobile overlapping cards (2 per row) */
+  .certifications-page .certifications-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    grid-auto-rows: auto;
+  }
+
+  .certifications-page .certification-card {
+    padding: 0.7rem 0.55rem;
+    border-radius: 10px;
+    margin: -0.1rem;
+    z-index: 1;
+    overflow: visible;
+  }
+
+  .certifications-page .certification-card:nth-child(6n+1) { transform: rotate(-2deg); z-index: 3; }
+  .certifications-page .certification-card:nth-child(6n+2) { transform: rotate(1.8deg); z-index: 1; }
+  .certifications-page .certification-card:nth-child(6n+3) { transform: rotate(-1.2deg); z-index: 2; }
+  .certifications-page .certification-card:nth-child(6n+4) { transform: rotate(2.2deg); z-index: 1; }
+  .certifications-page .certification-card:nth-child(6n+5) { transform: rotate(-1.8deg); z-index: 2; }
+  .certifications-page .certification-card:nth-child(6n+6) { transform: rotate(1.2deg); z-index: 3; }
+
+  .certifications-page .certification-card:hover {
+    transform: rotate(0deg) scale(1.04);
+    z-index: 10;
+  }
+
+  .certifications-page .certification-image {
+    max-width: 36px;
+    margin-bottom: 0.2rem;
+    border-radius: 5px;
+  }
+
+  .certifications-page .certification-card h3 {
+    font-size: 0.68rem;
+    margin-bottom: 0.15rem;
+    gap: 0.12rem;
+  }
+
+  .certifications-page .certification-meta {
+    font-size: 0.52rem;
+    gap: 0.1rem 0.2rem;
+    flex-wrap: wrap;
+    word-break: break-word;
+    overflow: visible;
+  }
+
+  .certifications-page .certification-card::before {
+    inset: 0.25rem;
+    border-radius: 6px;
+  }
+
+  .certifications-page .cert-verify {
+    font-size: 0.45rem;
+    margin-top: 0.1rem;
+  }
+}
+
+.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  grid-auto-rows: 1fr;
+}
+
+.certifications-page-back {
+  border: 1px solid var(--divider);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-family: "Geist Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.95rem 1rem;
+  cursor: pointer;
+  transition: background 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.certifications-page-back:hover,
+.certifications-page-back:focus-visible {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: var(--text);
+  transform: translateY(-1px);
+}
+
+/* New card design */
+.certification-card {
+  background: linear-gradient(180deg, rgba(245, 247, 249, 0.98), rgba(232, 236, 240, 0.98));
+  padding: 1rem 1rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid var(--divider);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 350ms ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.certification-card::before {
+  content: "";
+  position: absolute;
+  inset: 0.4rem;
+  border: 1px solid var(--divider);
+  border-radius: 11px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.certification-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
+}
+
+.certification-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.certification-image {
+  width: 100%;
+  max-width: 66px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid var(--divider);
+  padding: 0.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.certification-card h3 {
+  margin: 0 0 0.4rem;
+  font-family: "Geist", "Inter", system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.external-icon {
+  font-size: 0.8em;
+  opacity: 0.6;
+  transition: opacity 200ms ease;
+}
+
+.certification-card:hover .external-icon {
+  opacity: 1;
+}
+
+.certification-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 0.6rem;
+  font-family: "Geist Mono", "SFMono-Regular", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.certification-line-container {
+  display: none;
+}
+
+.cert-logo {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel);
+  border: 1px solid var(--divider);
+  border-radius: 10px;
+  padding: 0.3rem;
+}
+
+.cert-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.cert-title {
+  margin: 0 0 0.25rem;
+  font-family: "Geist", "Inter", system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.3;
+}
+
+.cert-issuer {
+  margin: 0 0 1rem;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 10px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.cert-verify {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.cert-verify:hover {
+  color: #111827;
+}
+
+body.dark-theme .certification-card {
+  background: linear-gradient(180deg, rgba(24, 24, 28, 0.96), rgba(12, 12, 18, 0.96));
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+body.dark-theme .certification-card::before {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+body.dark-theme .cert-title {
+  color: #f3f4f6;
+}
+
+body.dark-theme .cert-issuer {
+  color: #6b7280;
+}
+
+body.dark-theme .cert-verify {
+  color: #9ca3af;
+}
+
+body.dark-theme .cert-verify:hover {
+  color: #f3f4f6;
+}

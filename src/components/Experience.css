@@ -1,0 +1,351 @@
+/* ── Slide-up animation for ExperiencePage ── */
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.experience--page.slide-up .experience-page {
+  animation: heroFadeIn 0.6s ease-out both;
+}
+
+.experience--page.slide-up .experience-page-header h1 {
+  opacity: 0;
+  animation: heroSlideUp 0.5s ease-out 0.15s forwards;
+}
+
+.experience--page.slide-up .experience-page-description {
+  opacity: 0;
+  animation: heroSlideUp 0.5s ease-out 0.3s forwards;
+}
+
+.experience--page.slide-up .vertical-timeline {
+  opacity: 0;
+  animation: heroFadeIn 0.6s ease-out 0.45s forwards;
+}
+
+.experience {
+  margin: 5.5rem 0 0;
+  max-width: 1000px;
+  padding: 0 12px;
+}
+
+.experience-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.experience-heading div {
+  display: grid;
+  gap: 0.25rem;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.experience-heading .section-number {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.experience-link {
+  font-family: "Geist Pixel", "Geist Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  color: var(--muted);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 220ms ease, transform 220ms ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.experience-link:hover,
+.experience-link:focus-visible,
+.experience-link:active {
+  color: var(--muted);
+  transform: none;
+  text-decoration: none;
+}
+
+.experience-table-wrap {
+  overflow-x: auto;
+}
+
+.experience-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.experience-table tbody tr {
+  border-bottom: 1px solid var(--divider);
+}
+
+.experience-table td {
+  padding: 0.75rem 0;
+  vertical-align: middle;
+}
+
+.experience-year {
+  font-family: "Geist Mono", "SFMono-Regular", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  width: 6rem;
+  white-space: nowrap;
+}
+
+.experience-role {
+  font-family: "Geist", "Inter", system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.experience-company {
+  font-family: "Geist Mono", "SFMono-Regular", monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+  width: 35%;
+  white-space: nowrap;
+}
+
+.experience-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.experience-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  margin: 3.5rem 0 0;
+  max-width: 1000px;
+}
+
+.experience-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.experience-page-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: lowercase;
+  font-family: "Geist Pixel", "Geist Mono", monospace;
+  color: var(--text);
+}
+
+.experience-page-description {
+  margin: 0;
+  max-width: 44rem;
+  color: var(--muted);
+  font-size: 0.97rem;
+  line-height: 1.8;
+}
+
+.experience-page-back {
+  border: 1px solid var(--divider);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-family: "Geist Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.95rem 1rem;
+  cursor: pointer;
+  transition: background 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.experience-page-back:hover,
+.experience-page-back:focus-visible {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: var(--text);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.vertical-timeline {
+  padding: 0;
+  margin: 0;
+}
+
+.vertical-timeline::before {
+  left: 14px;
+  background: color-mix(in srgb, var(--divider) 78%, transparent);
+  width: 2px;
+  opacity: 0.95;
+}
+
+.vertical-timeline-element {
+  margin: 0 0 1rem;
+}
+
+.vertical-timeline-element-icon {
+  width: 14px !important;
+  height: 14px !important;
+  top: 22px !important;
+  margin-left: -7px !important;
+  border-radius: 50%;
+  background: transparent !important;
+  border: 2px solid color-mix(in srgb, var(--divider) 80%, transparent) !important;
+  box-shadow: none !important;
+  transition: background-color 260ms ease, border-color 260ms ease, transform 260ms ease, box-shadow 260ms ease;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+}
+
+.experience-timeline-item.is-active .vertical-timeline-element-icon {
+  background-color: var(--text) !important;
+  border-color: var(--text) !important;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--text) 16%, transparent);
+}
+
+.vertical-timeline-element-content {
+  border: 1px solid var(--divider) !important;
+  box-shadow: none !important;
+  background: var(--panel) !important;
+  padding: 0.95rem 0.95rem 0.95rem 1rem !important;
+  border-radius: 14px !important;
+}
+
+.vertical-timeline-element-content-arrow {
+  border-right: 7px solid var(--divider) !important;
+}
+
+.vertical-timeline-element-date {
+  font-family: "Geist Mono", "SFMono-Regular", monospace !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+  margin-bottom: 0.6rem !important;
+}
+
+.vertical-timeline-element-title {
+  margin: 0;
+  font-family: "Geist", "Inter", system-ui, sans-serif !important;
+  font-size: 1rem !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  color: var(--text) !important;
+}
+
+.vertical-timeline-element-subtitle {
+  margin: 0.3rem 0 0.65rem !important;
+  font-family: "Geist Mono", "SFMono-Regular", monospace !important;
+  font-size: 0.76rem !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--muted) !important;
+}
+
+.vertical-timeline-element-content p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+
+@media (max-width: 768px) {
+  .experience {
+    margin-top: 5.5rem;
+  }
+
+  .experience-table td {
+    display: block;
+    padding: 0.25rem 0;
+  }
+
+  .experience-table tbody tr {
+    border-bottom: 1px solid var(--divider);
+    padding-bottom: 0.25rem;
+  }
+
+  .experience-table tbody tr:last-child {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .experience {
+    margin-top: 5.5rem;
+  }
+
+  .experience-page-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .experience-table .experience-year {
+    width: auto;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .experience {
+    margin-top: 5.5rem;
+  }
+
+  .experience-heading {
+    gap: 0.75rem;
+  }
+
+  .experience-link {
+    font-size: 0.72rem;
+  }
+
+  .experience-table td {
+    padding: 0.25rem 0;
+  }
+
+  .experience-role {
+    font-size: 0.95rem;
+  }
+
+  .experience-company {
+    width: auto;
+    display: block;
+    text-align: left;
+    margin-top: 0.2rem;
+  }
+}
